@@ -55,7 +55,7 @@ scriptings:
       timeout: 60
 
 widgets:
-  - name: "IP属地"
+  - name: "IP属地监控"
     script_name: "IP属地小组件"
 
 compat_arguments:
