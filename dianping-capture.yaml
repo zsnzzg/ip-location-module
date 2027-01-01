@@ -1,0 +1,24 @@
+name: "大众点评抓包"
+description: "临时抓包：记录点评 App 主页接口，找 IP 属地字段，用完禁用"
+author: "𝕏郑在镐 · https://x.com/zzgsi"
+homepage: "https://t.me/zzg_tg"
+icon: "magnifyingglass"
+
+scriptings:
+  - http_response:
+      name: "点评抓包"
+      match: "^https://[^/]*(dianping\\.com|meituan\\.net|meituan\\.com)/"
+      script_url: "https://raw.githubusercontent.com/zsnzzg/ip-location-module/main/dianping-capture.js"
+      body_required: true
+      max_size: 2097152
+      timeout: 15
+
+mitm:
+  hostnames:
+    - "*.dianping.com"
+    - "*.meituan.net"
+    - "*.meituan.com"
+
+http_captures:
+  - "*.dianping.com"
+  - "*.meituan.net"

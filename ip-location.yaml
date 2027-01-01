@@ -1,0 +1,62 @@
+name: "郑在镐 IP 属地监控"
+description: "v17：iPhone UA 访问小红书/网易云主页，提取 IP 属地，带通知与小组件"
+author: "𝕏郑在镐 · https://x.com/zzgsi"
+homepage: "https://t.me/zzg_tg"
+icon: "mappin.and.ellipse"
+
+env_schema:
+  XHS:
+    name: "小红书"
+    description: "查小红书主页 IP 属地"
+    default_value: "true"
+    options: ["true", "false"]
+  XHS_URL:
+    name: "小红书链接"
+    description: "小红书主页或分享链接，留空用私库默认"
+    default_value: ""
+  NCM:
+    name: "网易云"
+    description: "查网易云主页 IP 属地"
+    default_value: "true"
+    options: ["true", "false"]
+  NCM_URL:
+    name: "网易云链接"
+    description: "网易云用户主页链接，留空用私库默认"
+    default_value: ""
+  WIDGET:
+    name: "小组件显示"
+    description: "关掉后小组件只显示已关闭，不查属地"
+    default_value: "true"
+    options: ["true", "false"]
+  NOTIFY_ONLY_CHANGE:
+    name: "仅变化时通知"
+    description: "定时运行时属地没变就不打扰，手动运行始终通知"
+    default_value: "true"
+    options: ["true", "false"]
+  GITHUB_TOKEN:
+    name: "GitHub Token"
+    description: "私库只读 token，引导脚本靠它拉最新版"
+    default_value: ""
+  CRON_TIME:
+    name: "定时时间"
+    description: "每天几点查，格式 分 时 * * *，在模块参数里改"
+    default_value: "10 23 * * *"
+    options: ["10 23 * * *", "0 9 * * *", "0 12 * * *", "0 18 * * *", "0 21 * * *", "0 */6 * * *"]
+
+scriptings:
+  - schedule:
+      name: "IP属地定时"
+      cron: "{{{CRON_TIME}}}"
+      script_url: "https://raw.githubusercontent.com/zsnzzg/ip-location-module/main/ip-location-loader.js"
+      timeout: 60
+  - generic:
+      name: "IP属地小组件"
+      script_url: "https://raw.githubusercontent.com/zsnzzg/ip-location-module/main/ip-location-loader.js"
+      timeout: 60
+
+widgets:
+  - name: "IP属地"
+    script_name: "IP属地小组件"
+
+compat_arguments:
+  CRON_TIME: "10 23 * * *"
